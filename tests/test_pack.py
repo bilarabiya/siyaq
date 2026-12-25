@@ -15,7 +15,7 @@ from pack import pack
 class Pack(unittest.TestCase):
     def test_package(self):
         with tempfile.TemporaryDirectory() as folder:
-            one, two = (pack(HERE / "siyaq/siyaq.gz", Path(folder) / name, "9.8.7") for name in ("one.oxt", "two.oxt"))
+            one, two = (pack(HERE / "siyaq/sentences.gz", HERE / "build/libsiyaq.so", Path(folder) / name, "9.8.7") for name in ("one.oxt", "two.oxt"))
             self.assertEqual(one.read_bytes(), two.read_bytes())
             with zipfile.ZipFile(one) as package:
                 names = set(package.namelist())
@@ -28,7 +28,7 @@ class Pack(unittest.TestCase):
                 listed = {entry.get(f"{space}full-path") for entry in ElementTree.fromstring(package.read("META-INF/manifest.xml"))}
                 self.assertLessEqual(listed, names)
                 self.assertIn(b'"9.8.7"', package.read("description.xml"))
-                self.assertLessEqual({"pythonpath/siyaq/siyaq.gz", "LICENSE", "LICENSES/CC-BY-SA-4.0.txt", "SOURCES.md"}, names)
+                self.assertLessEqual({"pythonpath/siyaq/sentences.gz", "pythonpath/siyaq/libsiyaq.so", "LICENSE", "LICENSES/CC-BY-SA-4.0.txt", "SOURCES.md"}, names)
 
 
 if __name__ == "__main__":

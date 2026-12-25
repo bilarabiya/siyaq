@@ -7,3 +7,8 @@ These files are under the Creative Commons Attribution ShareAlike 4.0 license, w
 3. `outside.tsv`: short pieces of Arabic Wikinews, https://ar.wikinews.org, CC BY 2.5, and Arabic Wikibooks, https://ar.wikibooks.org, CC BY-SA 4.0, each with our judgment.
 
 In the pieces, `<s>` is a sign, `<n>` a number, `<l>` a Latin word and `<?>` a word that the dictionary does not know.
+
+`fitting.tsv` and `fresh.tsv` hold whole sentences with the word in brackets, what was offered, and our judgment.
+
+1. `fitting.tsv`, column `source`: `news and books` is Arabic Wikinews and Arabic Wikibooks, `tatoeba` is https://tatoeba.org, CC BY 2.0 France, `mistakes` is `sentences.tsv`, and `earlier marks` is `marks.tsv` and `outside.tsv` with their signs written out.
+2. `fresh.tsv`: Arabic Wikinews and Arabic Wikibooks, licensed as above. Not used for learning or fitting.

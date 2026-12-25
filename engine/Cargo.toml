@@ -1,0 +1,22 @@
+[package]
+name = "siyaq"
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+description = "Arabic spelling mistakes that only the sentence shows"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+miniz_oxide = { version = "0.8", features = ["with-alloc"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+[lints.clippy]
+chunks_exact_to_as_chunks = "allow"
+missing_safety_doc = "allow"

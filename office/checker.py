@@ -6,7 +6,7 @@ from com.sun.star.beans import PropertyValue
 from com.sun.star.lang import Locale, XServiceDisplayName, XServiceInfo, XServiceName
 from com.sun.star.linguistic2 import ProofreadingResult, SingleProofreadingError, XProofreader
 
-from siyaq import Siyaq
+from siyaq.engine import open_best
 
 NAME = "io.github.bilarabiya.siyaq"
 SERVICE = "com.sun.star.linguistic2.Proofreader"
@@ -22,7 +22,7 @@ class Model:
     def get(cls):
         with cls.lock:
             if cls.ready is None:
-                cls.ready = Siyaq()
+                cls.ready = open_best()
             return cls.ready
 
 

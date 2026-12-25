@@ -37,13 +37,16 @@ MANIFEST = """<?xml version="1.0" encoding="UTF-8"?>
 """
 
 
-def pack(model, target, version):
+def pack(model, library, target, version):
     files = {
         "checker.py": (HERE / "office/checker.py").read_bytes(),
         "pythonpath/siyaq/__init__.py": (HERE / "siyaq/__init__.py").read_bytes(),
-        "pythonpath/siyaq/siyaq.gz": model.read_bytes(),
+        "pythonpath/siyaq/engine.py": (HERE / "siyaq/engine.py").read_bytes(),
+        "pythonpath/siyaq/sentences.gz": model.read_bytes(),
+        "pythonpath/siyaq/libsiyaq.so": library.read_bytes(),
         "LICENSE": (HERE / "LICENSE").read_bytes(),
         "LICENSES/CC-BY-SA-4.0.txt": (HERE / "LICENSES/CC-BY-SA-4.0.txt").read_bytes(),
+        "LICENSES/NOTICES.txt": (HERE / "engine/NOTICES.txt").read_bytes(),
         "SOURCES.md": (HERE / "siyaq/SOURCES.md").read_bytes(),
         "checkers.xcu": CHECKERS.format(locales=" ".join(f"ar-{country}" for country in COUNTRIES)),
         "description.xml": DESCRIPTION.format(version=version),
@@ -61,11 +64,12 @@ def pack(model, target, version):
 
 def main():
     parser = argparse.ArgumentParser(description="Pack the checker for LibreOffice")
-    parser.add_argument("--model", type=Path, default=HERE / "siyaq/siyaq.gz")
+    parser.add_argument("--model", type=Path, default=HERE / "siyaq/sentences.gz")
+    parser.add_argument("--library", type=Path, default=HERE / "build/libsiyaq.so")
     parser.add_argument("--out", type=Path, default=HERE / "build/packages")
     options = parser.parse_args()
     version = (HERE / "VERSION").read_text(encoding="utf-8").strip()
-    print(pack(options.model, options.out / f"siyaq-{version}.oxt", version))
+    print(pack(options.model, options.library, options.out / f"siyaq-{version}.oxt", version))
 
 
 if __name__ == "__main__":

@@ -94,6 +94,8 @@ def clues(typed, offered, times, counts, cost, left, right):
 class Siyaq:
     def __init__(self, path=HERE / "siyaq.gz"):
         data = gzip.decompress(Path(path).read_bytes())
+        if data[:4] == b"SYQ2":
+            data = data[-int.from_bytes(data[20:24], "little") :]
         size = int.from_bytes(data[:4], "little")
         head = json.loads(data[4 : 4 + size])
         self.times, self.pairs, self.weights, self.line = head["times"], head["pairs"], head["weights"], head["line"]

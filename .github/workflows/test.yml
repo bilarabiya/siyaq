@@ -15,4 +15,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: |
+          cargo build --release --locked --lib
+          mkdir -p ../build
+          cp target/release/libsiyaq.so ../build/
+          cp target/release/libsiyaq.so ../siyaq/
+        working-directory: engine
       - run: python -m unittest discover -s tests -v

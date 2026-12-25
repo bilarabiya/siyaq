@@ -5,7 +5,8 @@ import json
 import subprocess
 from pathlib import Path
 
-from siyaq import STOP, Siyaq, tokens
+from siyaq import STOP, Siyaq, bare, tokens
+from siyaq.engine import Engine
 
 HERE = Path(__file__).resolve().parent
 ASIDE = {3, 6, 9, 12, 15, 18, 21, 24, 27}
@@ -53,15 +54,29 @@ def outside(model):
     return {"right": kept["yes"], "wrong": kept["no"]}
 
 
+def fresh(engine):
+    found = {}
+    for row in rows(HERE / "judged/fresh.tsv"):
+        before, rest = row["text"].split("[", 1)
+        typed, after = rest.split("]", 1)
+        marks = [mark for mark in engine.check(before + typed + after) if mark["start"] == len(before)]
+        same = bool(marks) and marks[0]["offered"] == bare(row["offered"])
+        answer = "same offer" if same else "another offer" if marks else "no mark"
+        group = found.setdefault(row["kind"], {}).setdefault(row["right"], {})
+        group[answer] = group.get(answer, 0) + 1
+    return found
+
+
 def main():
     parser = argparse.ArgumentParser(description="Measure the checker on real mistakes and on a text")
     parser.add_argument("--text", type=Path, help="a text whose marks are listed")
     parser.add_argument("--imla", type=Path, default=HERE.parent / "imla")
     parser.add_argument("--line", type=float)
     parser.add_argument("--model", type=Path, default=HERE / "siyaq/siyaq.gz")
+    parser.add_argument("--small", action="store_true", help="measure the smaller checker, which reads only the neighbours")
     options = parser.parse_args()
-    model = Siyaq(options.model)
-    if options.line:
+    model = Siyaq(options.model) if options.small else Engine()
+    if options.line and options.small:
         model.line = options.line
     if options.text:
         text = options.text.read_text(encoding="utf-8")
@@ -70,10 +85,11 @@ def main():
         print(words, "words,", len(marks), "marks,", f"{1000 * len(marks) / words:.2f} in 1000")
         for mark in marks:
             near = " ".join(text[max(0, mark["start"] - 35) : mark["start"]].split()) + f" [{mark['typed']}] " + " ".join(text[mark["end"] : mark["end"] + 30].split())
-            print(f"{mark['sure']:.2f} {near} => {mark['offered']}")
+            print(f"{mark.get('sure', mark.get('value')):.2f} {near} => {mark['offered']}")
         return
     found = mistakes(model, options.imla / "build/dictionary/ar")
-    print(json.dumps({**found, "news and books": outside(model)}, indent=2))
+    found.update({"news and books": outside(model)} if options.small else {"new text": fresh(model)})
+    print(json.dumps(found, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":
