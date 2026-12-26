@@ -7,10 +7,12 @@
 
 ### مدقق إملائي يقرأ الجملة
 
+<p align="center" dir="rtl">
 <a href="https://github.com/bilarabiya/siyaq/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/siyaq/version-dark.svg"><img alt="الإصدار" src="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/siyaq/version-light.svg"></picture></a>
 <a href="https://github.com/bilarabiya/siyaq/actions/workflows/test.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/siyaq/tests-dark.svg"><img alt="الاختبارات" src="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/siyaq/tests-light.svg"></picture></a>
 <a href="https://github.com/bilarabiya/siyaq/blob/main/LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/siyaq/license-dark.svg"><img alt="الرخصة" src="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/siyaq/license-light.svg"></picture></a>
 <a href="https://bilarabiya.github.io/projects/siyaq/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/siyaq/page-dark.svg"><img alt="الشرح في الموقع" src="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/siyaq/page-light.svg"></picture></a>
+</p>
 
 </div>
 
